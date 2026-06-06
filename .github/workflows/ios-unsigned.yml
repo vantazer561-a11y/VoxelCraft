@@ -1,0 +1,52 @@
+﻿name: Build iOS Unsigned IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    name: Build iOS unsigned IPA
+    runs-on: [self-hosted, macOS, unreal]
+    env:
+      UE_ROOT: /Users/build/UnrealEngine/UE_5.5
+      PROJECT_PATH: ${{ github.workspace }}/VoxelCraft.uproject
+      ARCHIVE_DIR: ${{ github.workspace }}/Build/IOS
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          submodules: recursive
+      - name: Show environment
+        run: |
+          sw_vers
+          xcodebuild -version
+          "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" -Help | head -40
+      - name: Build unsigned IPA
+        run: |
+          "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun \
+            -project="$PROJECT_PATH" \
+            -noP4 \
+            -platform=IOS \
+            -clientconfig=Shipping \
+            -serverconfig=Shipping \
+            -cook \
+            -allmaps \
+            -build \
+            -stage \
+            -pak \
+            -iostore \
+            -compressed \
+            -package \
+            -archive \
+            -archivedirectory="$ARCHIVE_DIR" \
+            -skipcodesign \
+            -utf8output
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoxelCraft-iOS-Unsigned-IPA
+          path: Build/IOS/**/*.ipa
+          if-no-files-found: error
