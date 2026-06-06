@@ -1,10 +1,6 @@
-﻿Binaries/
-DerivedDataCache/
-Intermediate/
-Saved/
+﻿build/
+DerivedData/
+*.xcworkspace
+.DS_Store
 .vs/
 .idea/
-*.sln
-*.xcodeproj
-*.xcworkspace
-Build/

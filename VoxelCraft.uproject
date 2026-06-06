@@ -1,8 +1,0 @@
-﻿{
-  "FileVersion": 3,
-  "EngineAssociation": "5.5",
-  "Category": "Games",
-  "Description": "Original mobile voxel sandbox game for iOS",
-  "Modules": [{ "Name": "VoxelCraft", "Type": "Runtime", "LoadingPhase": "Default", "AdditionalDependencies": ["Engine", "ProceduralMeshComponent", "UMG"] }],
-  "Plugins": [{ "Name": "ProceduralMeshComponent", "Enabled": true }, { "Name": "EnhancedInput", "Enabled": true }]
-}
